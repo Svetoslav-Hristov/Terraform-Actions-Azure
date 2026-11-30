@@ -1,7 +1,7 @@
 
 output "resourse_group_name" {
-    value = azurerm_resource_group.task-board-rg.name
-  
+  value = azurerm_resource_group.task-board-rg.name
+
 }
 
 output "resource_group_location" {
@@ -14,13 +14,13 @@ output "resource_group_location" {
 
 output "service_plan_name" {
 
-    value = azurerm_service_plan.task-board-sp.name 
-  
+  value = azurerm_service_plan.task-board-sp.name
+
 }
 
 output "service_plan_sku_name" {
-  
-  value =azurerm_service_plan.task-board-sp.sku_name
+
+  value = azurerm_service_plan.task-board-sp.sku_name
 
 }
 
@@ -28,8 +28,8 @@ output "service_plan_sku_name" {
 #Web App
 
 output "web_app_name" {
-    value = azurerm_linux_web_app.task-board-web-app.name
-  
+  value = azurerm_linux_web_app.task-board-web-app.name
+
 }
 
 
@@ -37,7 +37,7 @@ output "web_app_name" {
 #Server
 
 output "server_name" {
-  value =azurerm_mssql_server.mssql-server.name 
+  value = azurerm_mssql_server.mssql-server.name
 }
 
 
@@ -45,14 +45,14 @@ output "server_name" {
 #Data Base
 
 output "data_base_name" {
-  
+
   value = azurerm_mssql_database.sql-db.name
 
 }
 
 
 output "data_base_sku_name" {
-  
+
   value = azurerm_mssql_database.sql-db.sku_name
 }
 
@@ -62,7 +62,7 @@ output "repo_url" {
   value = azurerm_app_service_source_control.repository.repo_url
 }
 output "repo_branch" {
-  
+
   value = azurerm_app_service_source_control.repository.branch
 }
 

@@ -1,6 +1,6 @@
 variable "resourse_group_name" {
-    type = string
-  
+  type = string
+
 }
 
 variable "resource_group_location" {
@@ -13,12 +13,12 @@ variable "resource_group_location" {
 
 variable "service_plan_name" {
 
-    type = string
-  
+  type = string
+
 }
 
 variable "service_plan_sku_name" {
-  
+
   type = string
 
 }
@@ -27,13 +27,13 @@ variable "service_plan_sku_name" {
 #Web App
 
 variable "web_app_name" {
-    type = string
-  
+  type = string
+
 }
 
 variable "connection_string_name" {
-     type = string
-  
+  type = string
+
 }
 
 variable "connection_string_type" {
@@ -58,21 +58,21 @@ variable "server_administrator_password" {
 #FireWall
 
 variable "fire_wall_rule_name" {
-  
+
   type = string
 }
 
 #Data Base
 
 variable "data_base_name" {
-  
+
   type = string
 
 }
 
 
 variable "data_base_sku_name" {
-  
+
   type = string
 }
 
@@ -82,7 +82,7 @@ variable "repo_url" {
   type = string
 }
 variable "repo_branch" {
-  
+
   type = string
 }
 

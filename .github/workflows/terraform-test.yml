@@ -51,6 +51,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   terraform:
@@ -68,9 +69,20 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+      
+
     # Install the latest version of Terraform CLI and configure the Terraform CLI configuration file with a Terraform Cloud user API token
     - name: Setup Terraform
       uses: hashicorp/setup-terraform@v3
+    
+    
+    # Login Azure
+    - name: Azure Login
+      uses: azure/login@v2
+      with:
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       
 
     # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
@@ -87,10 +99,24 @@ jobs:
     
     # Generates an execution plan for Terraform
     - name: Terraform Plan
+      env:
+        TF_VAR_resourse_group_name: ${{ vars.resourse_group_name }}
+        TF_VAR_resource_group_location: ${{ vars.resource_group_location }}
+        TF_VAR_service_plan_name: ${{ vars.service_plan_name }}
+        TF_VAR_service_plan_sku_name: ${{ vars.service_plan_sku_name }}
+        TF_VAR_web_app_name: ${{ vars.web_app_name }}
+        TF_VAR_connection_string_name: ${{ vars.connection_string_name }}
+        TF_VAR_connection_string_type: ${{ vars.connection_string_type }}
+        TF_VAR_server_name: ${{ vars.server_name }}
+        TF_VAR_server_administrator_login: ${{ secrets.server_administrator_login }}
+        TF_VAR_server_administrator_password: ${{ secrets.server_administrator_password }}
+        TF_VAR_fire_wall_rule_name: ${{ vars.fire_wall_rule_name }}
+        TF_VAR_data_base_name: ${{ vars.data_base_name }}
+        TF_VAR_data_base_sku_name: ${{ vars.data_base_sku_name }}
+        TF_VAR_repo_url: ${{ vars.repo_url }}
+        TF_VAR_repo_branch: ${{ vars.repo_branch }}
       run: terraform plan -input=false
 
       # On push to "main", build or change infrastructure according to Terraform configuration files
       # Note: It is recommended to set up a required "strict" status check in your repository for "Terraform Cloud". See the documentation on "strict" required status checks for more information: https://help.github.com/en/github/administering-a-repository/types-of-required-status-checks
-    - name: Terraform Apply
-      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-      run: terraform apply -auto-approve -input=false
+   
